@@ -58,7 +58,7 @@ defineBlade({
 });
 
 const { t } = useI18n({ useScope: "global" });
-const { param, expanded, openBlade, callParent, closeChildren, exposeToChildren, activeChildParam } = useBlade();
+const { param, openBlade, callParent, closeChildren, exposeToChildren, activeChildParam } = useBlade();
 const { showConfirmation } = usePopup();
 const { getApiClient } = useApiClient(SitemapsModuleApiClient);
 
@@ -112,13 +112,12 @@ const bladeToolbar = ref<IBladeToolbar[]>([
     disabled: computed(() => !selection.value.length),
     async clickHandler() {
       // a deleted sitemap's details blade would re-create it on save: close it first, as the AngularJS blade did
-      await closeChildren();
-      if (!expanded.value) return; // the user kept its unsaved changes
-      if (await showConfirmation(t("SITEMAPS.ALERTS.DELETE_SELECTED", { count: selection.value.length }))) {
+      await closeChildren(async () => {
+        if (!(await showConfirmation(t("SITEMAPS.ALERTS.DELETE_SELECTED", { count: selection.value.length })))) return;
         await (await getApiClient()).deleteSitemap(selection.value.map((x) => x.id!));
         selection.value = [];
         await reload();
-      }
+      });
     },
   },
 ]);
