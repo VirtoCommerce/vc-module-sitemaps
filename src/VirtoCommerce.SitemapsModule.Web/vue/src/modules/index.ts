@@ -8,7 +8,7 @@ import "./styles.css";
 // The AngularJS module's sitemaps widget on the store blade ("storeDetail")
 registerExternalWidget({
   id: "SitemapsStore",
-  title: "Sitemaps",
+  title: "SITEMAPS.TITLE",
   component: markRaw(StoreSitemapsWidget),
   targetBlades: ["StoreDetails"],
   // not on a store that isn't saved yet
